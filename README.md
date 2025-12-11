@@ -28,3 +28,6 @@ Python FastAPI Microservice
         +-- Pose Detection (MediaPipe)
         +-- Eye Detection (EAR)
         +-- Face Recognition (face_recognition / dlib)
+
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
+.\venv\Scripts\Activate.ps1

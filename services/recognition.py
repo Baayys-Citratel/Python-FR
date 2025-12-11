@@ -1,7 +1,11 @@
 from typing import Dict
 import numpy as np
 import cv2
+import logging
 import face_recognition
+from config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def _get_face_embedding(frame_bgr: np.ndarray) -> np.ndarray:
@@ -93,10 +97,11 @@ def recognize_face_pair(live_frame: np.ndarray, ref_frame: np.ndarray) -> Dict:
     # Cosine hanya info tambahan (bukan dasar keputusan)
     cosine_sim = _cosine_similarity(live_emb, ref_emb)
 
-    # Threshold distance ala face_recognition (bisa di-tuning)
-    # Umum: 0.6; kalau sering false positive, turunkan jadi 0.55/0.5
-    THRESHOLD_DIST = 0.6
+    # Threshold distance dari config
+    THRESHOLD_DIST = settings.THRESHOLD_DIST
     matched = distance <= THRESHOLD_DIST
+
+    logger.debug(f"Face recognition - distance: {distance:.4f}, threshold: {THRESHOLD_DIST}, matched: {matched}")
 
     return {
         "matched": matched,

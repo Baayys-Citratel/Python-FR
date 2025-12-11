@@ -3,17 +3,12 @@
 from typing import Dict
 import numpy as np
 import cv2
-import mediapipe as mp
-import math
+import logging
+from config import settings
+from .mediapipe_models import face_mesh
+from .utils import ensure_uint8_image
 
-# Inisialisasi FaceMesh sekali (lebih hemat resource)
-_mp_face_mesh = mp.solutions.face_mesh
-_FACE_MESH = _mp_face_mesh.FaceMesh(
-    static_image_mode=True,
-    max_num_faces=1,
-    refine_landmarks=False,
-    min_detection_confidence=0.5
-)
+logger = logging.getLogger(__name__)
 
 # Index landmark mata dari MediaPipe FaceMesh (468 points)
 # Urutan: p1 (horizontal outer), p2 (top inner), p3 (top outer),
@@ -38,10 +33,19 @@ def _eye_aspect_ratio(pts: np.ndarray) -> float:
     vertical_2 = _euclidean_dist(p3, p5)
     horizontal = _euclidean_dist(p1, p4)
 
-    if horizontal == 0:
+    # Avoid division by (near) zero
+    EPS = 1e-6
+    if horizontal <= EPS:
         return 0.0
 
     ear = (vertical_1 + vertical_2) / (2.0 * horizontal)
+
+    # Clamp to reasonable range [0.0, 1.0] to avoid pathological values from noisy landmarks
+    if ear < 0.0:
+        ear = 0.0
+    if ear > 1.0:
+        ear = 1.0
+
     return float(ear)
 
 
@@ -64,9 +68,10 @@ def analyze_eyes(frame: np.ndarray) -> Dict:
     h, w = frame.shape[:2]
 
     # BGR -> RGB untuk MediaPipe
+    frame = ensure_uint8_image(frame)
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
-    results = _FACE_MESH.process(rgb)
+    results = face_mesh.process(rgb)
 
     if not results.multi_face_landmarks:
         return {
@@ -122,9 +127,8 @@ def analyze_eyes(frame: np.ndarray) -> Dict:
             "error": "right_eye_landmark_error"
         }
 
-    # Threshold EAR (bisa di-tuning)
-    # Umumnya ~0.2–0.25; di sini pakai 0.23 sebagai starting point.
-    EAR_THRESHOLD = 0.23
+    # Threshold EAR dari config
+    EAR_THRESHOLD = settings.EAR_THRESHOLD
 
     left_open = ear_left > EAR_THRESHOLD
     right_open = ear_right > EAR_THRESHOLD

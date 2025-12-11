@@ -4,16 +4,10 @@ from typing import Dict
 import numpy as np
 import cv2
 import math
-import mediapipe as mp
+import logging
+from .mediapipe_models import face_mesh
 
-# Inisialisasi FaceMesh sekali di level module (lebih efisien)
-_mp_face_mesh = mp.solutions.face_mesh
-_FACE_MESH = _mp_face_mesh.FaceMesh(
-    static_image_mode=True,
-    max_num_faces=1,
-    refine_landmarks=False,
-    min_detection_confidence=0.5
-)
+logger = logging.getLogger(__name__)
 
 
 def _rotation_matrix_to_euler_angles(R: np.ndarray):
@@ -58,7 +52,7 @@ def analyze_pose(frame: np.ndarray) -> Dict:
     # BGR -> RGB untuk MediaPipe
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
-    results = _FACE_MESH.process(rgb)
+    results = face_mesh.process(rgb)
 
     if not results.multi_face_landmarks:
         # Tidak ada wajah

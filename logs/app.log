@@ -1,0 +1,187 @@
+2025-12-11 11:07:34,061 - __main__ - INFO - [app.py:415] - [79df56ea] /face/verify request started
+2025-12-11 11:07:35,557 - __main__ - INFO - [app.py:527] - [79df56ea] [OK] Verification successful
+2025-12-11 11:07:44,602 - app - INFO - [logger.py:85] - [INIT] Logging initialized - Level: INFO - Log file: logs\app.log
+2025-12-11 11:07:47,167 - __main__ - INFO - [app.py:75] - CORS Origins configured: ['http://localhost:3000']
+2025-12-11 11:07:47,167 - __main__ - INFO - [app.py:88] - Allowed hosts: ['localhost', '127.0.0.1']
+2025-12-11 11:07:52,074 - __main__ - INFO - [app.py:415] - [f3b09737] /face/verify request started
+2025-12-11 11:07:53,490 - __main__ - INFO - [app.py:527] - [f3b09737] [OK] Verification successful
+2025-12-11 11:07:56,597 - __main__ - INFO - [app.py:415] - [5b09ee6d] /face/verify request started
+2025-12-11 11:07:57,985 - __main__ - INFO - [app.py:527] - [5b09ee6d] [OK] Verification successful
+2025-12-11 11:07:59,733 - __main__ - INFO - [app.py:415] - [de799e99] /face/verify request started
+2025-12-11 11:08:01,249 - __main__ - INFO - [app.py:527] - [de799e99] [OK] Verification successful
+2025-12-11 11:08:22,230 - __main__ - INFO - [app.py:415] - [58b894f8] /face/verify request started
+2025-12-11 11:08:23,740 - __main__ - WARNING - [app.py:509] - [58b894f8] Face not recognized
+2025-12-11 11:08:29,157 - __main__ - INFO - [app.py:415] - [8743cf0b] /face/verify request started
+2025-12-11 11:08:29,200 - __main__ - WARNING - [app.py:442] - [8743cf0b] Spoof detected
+2025-12-11 11:08:32,522 - __main__ - INFO - [app.py:415] - [58c0cbd9] /face/verify request started
+2025-12-11 11:08:32,552 - __main__ - WARNING - [app.py:442] - [58c0cbd9] Spoof detected
+2025-12-11 11:08:33,920 - __main__ - INFO - [app.py:415] - [290ee643] /face/verify request started
+2025-12-11 11:08:33,966 - __main__ - WARNING - [app.py:442] - [290ee643] Spoof detected
+2025-12-11 11:08:36,445 - __main__ - INFO - [app.py:415] - [a14ce3a9] /face/verify request started
+2025-12-11 11:08:36,469 - __main__ - WARNING - [app.py:442] - [a14ce3a9] Spoof detected
+2025-12-11 11:08:37,930 - __main__ - INFO - [app.py:415] - [7ce38ba6] /face/verify request started
+2025-12-11 11:08:37,969 - __main__ - WARNING - [app.py:442] - [7ce38ba6] Spoof detected
+2025-12-11 11:08:41,857 - __main__ - INFO - [app.py:415] - [0da9f043] /face/verify request started
+2025-12-11 11:08:43,535 - __main__ - WARNING - [app.py:509] - [0da9f043] Face not recognized
+2025-12-11 11:08:56,082 - __main__ - INFO - [app.py:415] - [3ef56b51] /face/verify request started
+2025-12-11 11:08:57,533 - __main__ - INFO - [app.py:527] - [3ef56b51] [OK] Verification successful
+2025-12-11 11:09:16,851 - __main__ - INFO - [app.py:415] - [ccbc5d01] /face/verify request started
+2025-12-11 11:09:16,867 - __main__ - WARNING - [app.py:442] - [ccbc5d01] Spoof detected
+2025-12-11 11:09:19,261 - __main__ - INFO - [app.py:415] - [89a8d1d9] /face/verify request started
+2025-12-11 11:09:19,277 - __main__ - WARNING - [app.py:442] - [89a8d1d9] Spoof detected
+2025-12-11 11:09:23,307 - __main__ - INFO - [app.py:415] - [64f0fffa] /face/verify request started
+2025-12-11 11:09:23,323 - __main__ - WARNING - [app.py:442] - [64f0fffa] Spoof detected
+2025-12-11 11:09:26,099 - __main__ - INFO - [app.py:415] - [bc1bb805] /face/verify request started
+2025-12-11 11:09:26,120 - __main__ - WARNING - [app.py:442] - [bc1bb805] Spoof detected
+2025-12-11 11:09:28,705 - __main__ - INFO - [app.py:415] - [4c6cc5e8] /face/verify request started
+2025-12-11 11:09:28,730 - __main__ - WARNING - [app.py:442] - [4c6cc5e8] Spoof detected
+2025-12-11 11:09:32,739 - __main__ - INFO - [app.py:415] - [16fb2a96] /face/verify request started
+2025-12-11 11:09:34,135 - __main__ - INFO - [app.py:527] - [16fb2a96] [OK] Verification successful
+2025-12-11 11:09:49,951 - __main__ - INFO - [app.py:415] - [e300bd13] /face/verify request started
+2025-12-11 11:09:51,940 - __main__ - INFO - [app.py:527] - [e300bd13] [OK] Verification successful
+2025-12-11 11:09:54,408 - __main__ - INFO - [app.py:415] - [45fb1734] /face/verify request started
+2025-12-11 11:09:55,953 - __main__ - INFO - [app.py:527] - [45fb1734] [OK] Verification successful
+2025-12-11 11:09:57,420 - __main__ - INFO - [app.py:415] - [dda46b3c] /face/verify request started
+2025-12-11 11:09:58,789 - __main__ - INFO - [app.py:527] - [dda46b3c] [OK] Verification successful
+2025-12-11 11:10:01,844 - __main__ - INFO - [app.py:415] - [89e4a721] /face/verify request started
+2025-12-11 11:10:03,375 - __main__ - INFO - [app.py:527] - [89e4a721] [OK] Verification successful
+2025-12-11 11:10:12,790 - __main__ - INFO - [app.py:415] - [bfcc42e4] /face/verify request started
+2025-12-11 11:10:14,389 - __main__ - INFO - [app.py:527] - [bfcc42e4] [OK] Verification successful
+2025-12-11 11:10:17,876 - __main__ - INFO - [app.py:415] - [5be1676a] /face/verify request started
+2025-12-11 11:10:17,894 - __main__ - WARNING - [app.py:442] - [5be1676a] Spoof detected
+2025-12-11 11:10:19,641 - __main__ - INFO - [app.py:415] - [c1baa8f7] /face/verify request started
+2025-12-11 11:10:19,692 - __main__ - WARNING - [app.py:442] - [c1baa8f7] Spoof detected
+2025-12-11 11:10:21,617 - __main__ - INFO - [app.py:415] - [51dc0c1b] /face/verify request started
+2025-12-11 11:10:21,650 - __main__ - WARNING - [app.py:442] - [51dc0c1b] Spoof detected
+2025-12-11 11:10:24,451 - __main__ - INFO - [app.py:415] - [1a2d4d13] /face/verify request started
+2025-12-11 11:10:24,467 - __main__ - WARNING - [app.py:442] - [1a2d4d13] Spoof detected
+2025-12-11 11:10:25,501 - __main__ - INFO - [app.py:415] - [59d611ac] /face/verify request started
+2025-12-11 11:10:25,520 - __main__ - WARNING - [app.py:442] - [59d611ac] Spoof detected
+2025-12-11 11:10:27,432 - __main__ - INFO - [app.py:415] - [8b6254d2] /face/verify request started
+2025-12-11 11:10:29,090 - __main__ - INFO - [app.py:527] - [8b6254d2] [OK] Verification successful
+2025-12-11 11:10:51,655 - __main__ - INFO - [app.py:415] - [aeece803] /face/verify request started
+2025-12-11 11:10:53,394 - __main__ - INFO - [app.py:527] - [aeece803] [OK] Verification successful
+2025-12-11 11:10:55,216 - __main__ - INFO - [app.py:415] - [ab9a2279] /face/verify request started
+2025-12-11 11:10:55,387 - __main__ - WARNING - [app.py:494] - [ab9a2279] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:10:58,029 - __main__ - INFO - [app.py:415] - [dc6f9243] /face/verify request started
+2025-12-11 11:10:58,108 - __main__ - WARNING - [app.py:494] - [dc6f9243] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:10:59,940 - __main__ - INFO - [app.py:415] - [afa3804c] /face/verify request started
+2025-12-11 11:11:01,333 - __main__ - INFO - [app.py:527] - [afa3804c] [OK] Verification successful
+2025-12-11 11:11:02,425 - __main__ - INFO - [app.py:415] - [20ae595d] /face/verify request started
+2025-12-11 11:11:03,965 - __main__ - INFO - [app.py:527] - [20ae595d] [OK] Verification successful
+2025-12-11 11:11:11,288 - __main__ - INFO - [app.py:415] - [7d6e7906] /face/verify request started
+2025-12-11 11:11:12,713 - __main__ - INFO - [app.py:527] - [7d6e7906] [OK] Verification successful
+2025-12-11 11:11:14,201 - __main__ - INFO - [app.py:415] - [bb8feaf5] /face/verify request started
+2025-12-11 11:11:16,065 - __main__ - INFO - [app.py:527] - [bb8feaf5] [OK] Verification successful
+2025-12-11 11:11:18,787 - __main__ - INFO - [app.py:415] - [6b0476ac] /face/verify request started
+2025-12-11 11:11:20,215 - __main__ - INFO - [app.py:527] - [6b0476ac] [OK] Verification successful
+2025-12-11 11:11:22,557 - __main__ - INFO - [app.py:415] - [c13d6a5a] /face/verify request started
+2025-12-11 11:11:24,078 - __main__ - INFO - [app.py:527] - [c13d6a5a] [OK] Verification successful
+2025-12-11 11:11:55,020 - __main__ - INFO - [app.py:415] - [38da48f5] /face/verify request started
+2025-12-11 11:11:56,383 - __main__ - INFO - [app.py:527] - [38da48f5] [OK] Verification successful
+2025-12-11 11:11:57,976 - __main__ - INFO - [app.py:415] - [033ca5c6] /face/verify request started
+2025-12-11 11:11:59,577 - __main__ - INFO - [app.py:527] - [033ca5c6] [OK] Verification successful
+2025-12-11 11:14:07,905 - __main__ - INFO - [app.py:415] - [3a8d7326] /face/verify request started
+2025-12-11 11:14:09,389 - __main__ - INFO - [app.py:527] - [3a8d7326] [OK] Verification successful
+2025-12-11 11:14:20,924 - __main__ - INFO - [app.py:415] - [eef81c4d] /face/verify request started
+2025-12-11 11:14:22,390 - __main__ - INFO - [app.py:527] - [eef81c4d] [OK] Verification successful
+2025-12-11 11:14:25,787 - __main__ - INFO - [app.py:415] - [627ac3d1] /face/verify request started
+2025-12-11 11:14:27,199 - __main__ - INFO - [app.py:527] - [627ac3d1] [OK] Verification successful
+2025-12-11 11:14:30,592 - __main__ - INFO - [app.py:415] - [347bb8fd] /face/verify request started
+2025-12-11 11:14:30,610 - __main__ - WARNING - [app.py:442] - [347bb8fd] Spoof detected
+2025-12-11 11:14:32,478 - __main__ - INFO - [app.py:415] - [b5da1f7e] /face/verify request started
+2025-12-11 11:14:32,503 - __main__ - WARNING - [app.py:442] - [b5da1f7e] Spoof detected
+2025-12-11 11:14:34,774 - __main__ - INFO - [app.py:415] - [01656282] /face/verify request started
+2025-12-11 11:14:34,798 - __main__ - WARNING - [app.py:442] - [01656282] Spoof detected
+2025-12-11 11:14:37,997 - __main__ - INFO - [app.py:415] - [336fa456] /face/verify request started
+2025-12-11 11:14:38,015 - __main__ - WARNING - [app.py:442] - [336fa456] Spoof detected
+2025-12-11 11:14:39,996 - __main__ - INFO - [app.py:415] - [2a7dbee0] /face/verify request started
+2025-12-11 11:14:40,020 - __main__ - WARNING - [app.py:442] - [2a7dbee0] Spoof detected
+2025-12-11 11:14:42,143 - __main__ - INFO - [app.py:415] - [37839553] /face/verify request started
+2025-12-11 11:14:42,158 - __main__ - WARNING - [app.py:442] - [37839553] Spoof detected
+2025-12-11 11:20:32,031 - __main__ - INFO - [app.py:415] - [b438871f] /face/verify request started
+2025-12-11 11:20:33,612 - __main__ - INFO - [app.py:527] - [b438871f] [OK] Verification successful
+2025-12-11 11:20:42,668 - __main__ - INFO - [app.py:415] - [3706ecc6] /face/verify request started
+2025-12-11 11:20:42,735 - __main__ - WARNING - [app.py:463] - [3706ecc6] Eyes not both open
+2025-12-11 11:20:45,086 - __main__ - INFO - [app.py:415] - [3a1084d3] /face/verify request started
+2025-12-11 11:20:46,514 - __main__ - INFO - [app.py:527] - [3a1084d3] [OK] Verification successful
+2025-12-11 11:21:23,682 - __main__ - INFO - [app.py:415] - [f6353a48] /face/verify request started
+2025-12-11 11:21:23,707 - __main__ - WARNING - [app.py:442] - [f6353a48] Spoof detected
+2025-12-11 11:21:25,444 - __main__ - INFO - [app.py:415] - [8d47aabd] /face/verify request started
+2025-12-11 11:21:25,468 - __main__ - WARNING - [app.py:442] - [8d47aabd] Spoof detected
+2025-12-11 11:21:28,056 - __main__ - INFO - [app.py:415] - [08cd8490] /face/verify request started
+2025-12-11 11:21:28,091 - __main__ - WARNING - [app.py:442] - [08cd8490] Spoof detected
+2025-12-11 11:21:33,304 - __main__ - INFO - [app.py:415] - [de620b86] /face/verify request started
+2025-12-11 11:21:33,341 - __main__ - WARNING - [app.py:442] - [de620b86] Spoof detected
+2025-12-11 11:21:35,127 - __main__ - INFO - [app.py:415] - [773927db] /face/verify request started
+2025-12-11 11:21:35,150 - __main__ - WARNING - [app.py:442] - [773927db] Spoof detected
+2025-12-11 11:21:36,922 - __main__ - INFO - [app.py:415] - [b1b557d5] /face/verify request started
+2025-12-11 11:21:36,957 - __main__ - WARNING - [app.py:442] - [b1b557d5] Spoof detected
+2025-12-11 11:21:39,389 - __main__ - INFO - [app.py:415] - [300b0410] /face/verify request started
+2025-12-11 11:21:39,407 - __main__ - WARNING - [app.py:442] - [300b0410] Spoof detected
+2025-12-11 11:21:40,755 - __main__ - INFO - [app.py:415] - [f44e3d57] /face/verify request started
+2025-12-11 11:21:40,787 - __main__ - WARNING - [app.py:442] - [f44e3d57] Spoof detected
+2025-12-11 11:21:41,699 - __main__ - INFO - [app.py:415] - [d9bed335] /face/verify request started
+2025-12-11 11:21:41,724 - __main__ - WARNING - [app.py:442] - [d9bed335] Spoof detected
+2025-12-11 11:21:43,810 - __main__ - INFO - [app.py:415] - [7b48086a] /face/verify request started
+2025-12-11 11:21:43,831 - __main__ - WARNING - [app.py:442] - [7b48086a] Spoof detected
+2025-12-11 11:21:47,144 - __main__ - INFO - [app.py:415] - [4a85c436] /face/verify request started
+2025-12-11 11:21:48,696 - __main__ - WARNING - [app.py:509] - [4a85c436] Face not recognized
+2025-12-11 11:21:55,504 - __main__ - INFO - [app.py:415] - [8d258f46] /face/verify request started
+2025-12-11 11:21:56,944 - __main__ - INFO - [app.py:527] - [8d258f46] [OK] Verification successful
+2025-12-11 11:22:44,882 - __main__ - INFO - [app.py:415] - [4b7b7e1c] /face/verify request started
+2025-12-11 11:22:44,906 - __main__ - WARNING - [app.py:463] - [4b7b7e1c] Eyes not both open
+2025-12-11 11:22:47,257 - __main__ - INFO - [app.py:415] - [0bc7619e] /face/verify request started
+2025-12-11 11:22:48,713 - __main__ - INFO - [app.py:527] - [0bc7619e] [OK] Verification successful
+2025-12-11 11:30:09,296 - __main__ - INFO - [app.py:415] - [a09e40dd] /face/verify request started
+2025-12-11 11:30:09,381 - __main__ - WARNING - [app.py:463] - [a09e40dd] Eyes not both open
+2025-12-11 11:30:12,991 - __main__ - INFO - [app.py:415] - [cd486ad0] /face/verify request started
+2025-12-11 11:30:14,974 - __main__ - INFO - [app.py:527] - [cd486ad0] [OK] Verification successful
+2025-12-11 11:31:37,170 - __main__ - INFO - [app.py:415] - [136da24f] /face/verify request started
+2025-12-11 11:31:38,755 - __main__ - WARNING - [app.py:509] - [136da24f] Face not recognized
+2025-12-11 11:31:46,111 - __main__ - INFO - [app.py:415] - [376f9fed] /face/verify request started
+2025-12-11 11:31:47,524 - __main__ - INFO - [app.py:527] - [376f9fed] [OK] Verification successful
+2025-12-11 11:31:49,541 - __main__ - INFO - [app.py:415] - [b15a381b] /face/verify request started
+2025-12-11 11:31:51,065 - __main__ - INFO - [app.py:527] - [b15a381b] [OK] Verification successful
+2025-12-11 11:34:17,133 - __main__ - INFO - [app.py:415] - [4db1d510] /face/verify request started
+2025-12-11 11:34:18,746 - __main__ - WARNING - [app.py:509] - [4db1d510] Face not recognized
+2025-12-11 11:34:27,698 - __main__ - INFO - [app.py:415] - [27f82a28] /face/verify request started
+2025-12-11 11:34:29,414 - __main__ - INFO - [app.py:527] - [27f82a28] [OK] Verification successful
+2025-12-11 11:34:31,770 - __main__ - INFO - [app.py:415] - [b4de73aa] /face/verify request started
+2025-12-11 11:34:33,423 - __main__ - WARNING - [app.py:509] - [b4de73aa] Face not recognized
+2025-12-11 11:35:07,954 - __main__ - INFO - [app.py:415] - [2452304d] /face/verify request started
+2025-12-11 11:35:09,515 - __main__ - WARNING - [app.py:509] - [2452304d] Face not recognized
+2025-12-11 11:35:15,299 - __main__ - INFO - [app.py:415] - [9d2d327b] /face/verify request started
+2025-12-11 11:35:15,390 - __main__ - WARNING - [app.py:494] - [9d2d327b] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:35:25,255 - __main__ - INFO - [app.py:415] - [4383b521] /face/verify request started
+2025-12-11 11:35:26,712 - __main__ - WARNING - [app.py:509] - [4383b521] Face not recognized
+2025-12-11 11:35:41,891 - __main__ - INFO - [app.py:415] - [75ace966] /face/verify request started
+2025-12-11 11:35:41,988 - __main__ - WARNING - [app.py:494] - [75ace966] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:54:24,951 - __main__ - INFO - [app.py:415] - [46d82ee3] /face/verify request started
+2025-12-11 11:54:26,641 - __main__ - INFO - [app.py:527] - [46d82ee3] [OK] Verification successful
+2025-12-11 11:54:40,182 - __main__ - INFO - [app.py:415] - [50b1a770] /face/verify request started
+2025-12-11 11:54:41,725 - __main__ - INFO - [app.py:527] - [50b1a770] [OK] Verification successful
+2025-12-11 11:54:48,584 - __main__ - INFO - [app.py:415] - [91b25151] /face/verify request started
+2025-12-11 11:54:50,440 - __main__ - INFO - [app.py:527] - [91b25151] [OK] Verification successful
+2025-12-11 11:55:13,746 - __main__ - INFO - [app.py:415] - [b8e26da9] /face/verify request started
+2025-12-11 11:55:13,913 - __main__ - WARNING - [app.py:494] - [b8e26da9] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:55:16,398 - __main__ - INFO - [app.py:415] - [57dc5df5] /face/verify request started
+2025-12-11 11:55:16,547 - __main__ - WARNING - [app.py:494] - [57dc5df5] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:55:19,382 - __main__ - INFO - [app.py:415] - [035df769] /face/verify request started
+2025-12-11 11:55:19,523 - __main__ - WARNING - [app.py:494] - [035df769] Face embedding error: Live image: Tidak ditemukan wajah pada gambar.
+2025-12-11 11:55:21,274 - __main__ - INFO - [app.py:415] - [c15a3684] /face/verify request started
+2025-12-11 11:55:22,778 - __main__ - INFO - [app.py:527] - [c15a3684] [OK] Verification successful
+2025-12-11 11:59:41,306 - app - INFO - [logger.py:85] - [INIT] Logging initialized - Level: INFO - Log file: logs\app.log
+2025-12-11 11:59:44,834 - app - INFO - [app.py:75] - CORS Origins configured: ['http://localhost:3000']
+2025-12-11 11:59:44,834 - app - INFO - [app.py:88] - Allowed hosts: ['localhost', '127.0.0.1', 'testserver']
+2025-12-11 11:59:45,038 - app - INFO - [app.py:415] - [94893e14] /face/verify request started
+2025-12-11 11:59:45,044 - app - WARNING - [app.py:442] - [94893e14] Spoof detected
+2025-12-11 11:59:45,054 - app - INFO - [app.py:415] - [89a349a8] /face/verify request started
+2025-12-11 11:59:45,055 - app - WARNING - [app.py:215] - Invalid image extension: .txt from test.txt
+2025-12-11 11:59:45,055 - app - WARNING - [app.py:422] - [89a349a8] File validation failed: Invalid image format: .txt. Allowed: .jpg, .jpeg, .png
+2025-12-11 11:59:45,417 - app - INFO - [app.py:415] - [e7f5fa7c] /face/verify request started
+2025-12-11 11:59:45,491 - app - WARNING - [app.py:238] - File too large: 104857600 > 5242880
+2025-12-11 11:59:45,491 - app - WARNING - [app.py:422] - [e7f5fa7c] File validation failed: File too large: 104857600 bytes (max: 5242880 bytes)
+2025-12-11 11:59:45,574 - app - INFO - [app.py:415] - [ba28bd5b] /face/verify request started
+2025-12-11 11:59:45,575 - app - WARNING - [app.py:234] - Empty file uploaded: empty.jpg
+2025-12-11 11:59:45,576 - app - WARNING - [app.py:422] - [ba28bd5b] File validation failed: File is empty

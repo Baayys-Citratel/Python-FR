@@ -6,6 +6,11 @@ import cv2
 import mediapipe as mp
 import onnxruntime as ort
 import os
+import logging
+from config import settings
+from services.gpu_support import should_use_gpu, ONNXRuntimeGPUConfig
+
+logger = logging.getLogger(__name__)
 
 # =========================
 # 1. FACE DETECTION (MediaPipe)
@@ -29,22 +34,49 @@ _MODEL_PATH = os.path.join(
 
 _ORT_SESSION = None
 _MODEL_LOAD_ERROR = None
+PROD_MODE = os.getenv("PROD_MODE", "false").lower() == "true"
 
 if os.path.exists(_MODEL_PATH):
     try:
-        _ORT_SESSION = ort.InferenceSession(
-            _MODEL_PATH,
-            providers=["CPUExecutionProvider"]
-        )
+        # Determine if GPU should be used
+        use_gpu = should_use_gpu(settings.USE_GPU)
+        
+        # Configure ONNX Runtime with GPU support if available
+        gpu_config = ONNXRuntimeGPUConfig(use_gpu=use_gpu, device_id=settings.GPU_DEVICE_ID)
+        session_options = gpu_config.get_session_options()
+        providers = gpu_config.get_providers()
+        
+        if session_options:
+            _ORT_SESSION = ort.InferenceSession(
+                _MODEL_PATH,
+                sess_options=session_options,
+                providers=providers
+            )
+        else:
+            _ORT_SESSION = ort.InferenceSession(
+                _MODEL_PATH,
+                providers=["CPUExecutionProvider"]
+            )
+        
+        gpu_status = " (GPU accelerated)" if use_gpu and gpu_config.detector.is_gpu_available() else ""
+        logger.info(f"[OK] ONNX anti-spoof model loaded successfully{gpu_status}")
     except Exception as e:
-        # Simpan error, tapi jangan bikin import gagal
         _MODEL_LOAD_ERROR = str(e)
+        logger.error(f"Failed to load ONNX model: {e}")
 else:
     _MODEL_LOAD_ERROR = "model_file_not_found"
+    logger.warning(f"ONNX model not found at: {_MODEL_PATH}")
+
+
+from services.utils import ensure_uint8_image
 
 
 def _get_face_crop(frame_bgr: np.ndarray, target_size: int = 128) -> np.ndarray:
     h, w = frame_bgr.shape[:2]
+
+    # Normalize image dtype and range for MediaPipe
+    frame_bgr = ensure_uint8_image(frame_bgr)
+
     rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
 
     results = _FACE_DET.process(rgb)
@@ -86,24 +118,39 @@ def _preprocess_for_onnx(face_bgr: np.ndarray) -> np.ndarray:
 
 def check_liveness(frame: np.ndarray) -> Dict:
     """
-    Jika model ONNX belum tersedia / error:
-      - DEV MODE: anggap always real (is_spoof=False) supaya pipeline tetap bisa dites.
-      - Production: sebaiknya anggap spoof (is_spoof=True).
-    Di sini saya set DEV MODE (aman untuk development, TIDAK aman untuk produksi).
+    Anti-spoofing check using ONNX model.
+    
+    Production mode: FAIL-SAFE (rejects if model unavailable)
+    Development mode: FAIL-OPEN (accepts if model unavailable) with warning
     """
 
-    # === DEV MODE: kalau model tidak bisa diload, jangan crash ===
+    # === FAIL-SAFE LOGIC ===
     if _ORT_SESSION is None:
-        # Anda bisa ganti ini ke is_spoof=True kalau mau super strict.
-        return {
-            "liveness_score": 1.0,      # seolah-olah sangat real
-            "is_spoof": False,          # tidak dianggap spoof
-            "error": _MODEL_LOAD_ERROR  # info kenapa model tidak dipakai
-        }
+        logger.warning(f"ONNX model not available: {_MODEL_LOAD_ERROR}")
+        
+        if PROD_MODE:
+            # FAIL-SAFE: Reject in production if model unavailable
+            logger.critical("[CRITICAL] PRODUCTION MODE: Anti-spoofing model unavailable - rejecting image")
+            return {
+                "liveness_score": 0.0,
+                "is_spoof": True,
+                "error": f"Model unavailable (production mode): {_MODEL_LOAD_ERROR}",
+                "warning": "CRITICAL: Anti-spoofing unavailable"
+            }
+        else:
+            # DEV MODE: Allow but warn
+            logger.warning("[WARN] DEVELOPMENT MODE: Liveness check disabled (accepting all images)")
+            return {
+                "liveness_score": 1.0,
+                "is_spoof": False,
+                "error": _MODEL_LOAD_ERROR,
+                "dev_warning": "Model not loaded - development mode only"
+            }
 
     try:
         face_crop = _get_face_crop(frame)
     except ValueError as e:
+        logger.warning(f"Face crop failed: {e}")
         return {
             "liveness_score": 0.0,
             "is_spoof": True,
@@ -126,14 +173,17 @@ def check_liveness(frame: np.ndarray) -> Dict:
         probs = exp_logits / np.sum(exp_logits)
         real_score = float(probs[1])  # index 1 = real
     else:
+        logger.error(f"Unexpected ONNX output shape: {raw_output.shape}")
         return {
             "liveness_score": 0.0,
             "is_spoof": True,
             "error": f"unexpected_output_shape_{raw_output.shape}"
         }
 
-    THRESHOLD_REAL = 0.5
+    THRESHOLD_REAL = float(os.getenv("THRESHOLD_REAL", 0.5))
     is_spoof = real_score < THRESHOLD_REAL
+    
+    logger.info(f"Liveness check: score={real_score:.3f}, is_spoof={is_spoof}")
 
     return {
         "liveness_score": real_score,
